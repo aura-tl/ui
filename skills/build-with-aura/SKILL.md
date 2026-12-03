@@ -22,7 +22,9 @@ Add `https://aura.tl/mcp` (streamable HTTP) and call its tools.
 - stdio-only clients: `npx -y @aura-tl/cli mcp`
 
 Start with `aura_list_games` or `aura_live_games`, then pass the returned Aura ids
-to the game tools. For odds, call `aura_game_markets` with a `marketType`.
+to the game tools. For a game's lines (moneyline, spread, total, team totals), call
+`aura_game_markets` with the `gameId`. For player props add
+`marketType: "player_prop"` and a `category` or `playerId`.
 
 ## Build an app: call the REST API
 
