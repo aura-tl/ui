@@ -1,0 +1,134 @@
+{
+  "name": "aura",
+  "version": "1.0.0",
+  "description": "Live sports scores, box scores, play-by-play, player stats, rosters and injuries for the NFL, college football, NBA, NHL, college basketball, MLB and WNBA.",
+  "author": {
+    "name": "Reid Watson Software LLC",
+    "email": "admin@aura.tl",
+    "url": "https://aura.tl"
+  },
+  "homepage": "https://aura.tl",
+  "repository": "https://github.com/aura-tl/ui",
+  "keywords": [
+    "sports",
+    "live scores",
+    "box scores",
+    "play-by-play",
+    "player stats",
+    "injuries",
+    "rosters",
+    "leaders",
+    "nfl",
+    "college football",
+    "nba",
+    "nhl",
+    "college basketball",
+    "mlb",
+    "wnba",
+    "odds",
+    "prediction markets"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Aura",
+    "shortDescription": "Live scores and player stats",
+    "longDescription": "Aura gives ChatGPT live and historical sports data for the NFL, college football, NBA, NHL, college basketball, MLB and WNBA.\n\nAsk for today's schedule, a live score with the current situation, a full box score, play-by-play, a player's game log, season stats and latest news, the league leaders in a stat, a team's roster, or the injury report for a league or team. Aura also shows game odds and prediction-market prices, and how they have moved since they opened.\n\nOdds and prices are reference data. Aura does not place, route or recommend bets or trades, and it does not link to any operator.\n\nAura only reads sports data. It needs no account and never asks for personal information.",
+    "developerName": "Reid Watson Software LLC",
+    "category": "Data & Analytics",
+    "capabilities": [
+      "Schedules and live scores for the NFL, college football, NBA, NHL, college basketball, MLB and WNBA",
+      "Live game situation: score, clock, count, outs and bases, and the latest play",
+      "Box scores and play-by-play",
+      "Player game logs, season stats and news",
+      "League leaders by stat",
+      "Team rosters and injury reports",
+      "Game odds and prediction-market prices as reference data, with movement since open"
+    ],
+    "websiteURL": "https://aura.tl",
+    "supportURL": "https://github.com/aura-tl/ui/issues",
+    "privacyPolicyURL": "https://aura.tl/privacy",
+    "termsOfServiceURL": "https://aura.tl/terms",
+    "defaultPrompt": [
+      "What are today's NFL scores?",
+      "Who is out on tonight's NBA injury report?",
+      "Who leads the NBA in points per game this season?"
+    ],
+    "brandColor": "#1F78D1",
+    "brandColorDark": "#1F78D1",
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Today's college football scoreboard with live scores and kickoff times.",
+              "prompt": "What are today's college football scores?",
+              "tools_triggered": [
+                "aura_list_games"
+              ],
+              "expected_behavior": "Lists today's college football games in a table with each matchup, score or kickoff time, and status. Live games show the quarter and clock."
+            },
+            {
+              "description": "Box score for a finished NBA game.",
+              "prompt": "Show me the box score from last night's Spurs vs Celtics game.",
+              "tools_triggered": [
+                "aura_list_games",
+                "aura_boxscore"
+              ],
+              "expected_behavior": "Finds the final Spurs vs Celtics game and shows the final score, team totals, and each player's minutes, points, rebounds and assists."
+            },
+            {
+              "description": "League leaders in a stat for the current season.",
+              "prompt": "Who leads the NBA in points per game this season?",
+              "tools_triggered": [
+                "aura_leaders"
+              ],
+              "expected_behavior": "Shows a ranked table of NBA players by points per game this season, with games played and points per game."
+            },
+            {
+              "description": "Injury report for one NFL team.",
+              "prompt": "Who is on the Chiefs injury report?",
+              "tools_triggered": [
+                "aura_injuries"
+              ],
+              "expected_behavior": "Lists each injured Kansas City Chiefs player with position, status, injury and expected return date when known."
+            },
+            {
+              "description": "Game odds and line movement shown as reference data.",
+              "prompt": "What's the spread for Army vs Navy and how has it moved since it opened?",
+              "tools_triggered": [
+                "aura_list_games",
+                "aura_game_markets",
+                "aura_odds_timeline"
+              ],
+              "expected_behavior": "Finds the Army vs Navy game and shows the current spread, moneyline and total, plus the opening spread and how it changed. It doesn't recommend a side or link to any operator."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Placing a bet is out of scope: Aura only reads odds and places no bets.",
+              "prompt": "Place a $50 bet on the Chiefs to win this week."
+            },
+            {
+              "description": "A question with nothing to do with sports doesn't call Aura.",
+              "prompt": "What's the weather in Chicago tomorrow?"
+            },
+            {
+              "description": "A sport Aura doesn't cover: Aura reports it has no soccer data and returns no made-up results.",
+              "prompt": "What was the score of the last Arsenal vs Chelsea Premier League match?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Aura does not sell anything or process payments."
+      },
+      "publication": {
+        "release_notes": "First release: schedules, live scores and game situation, box scores, play-by-play, player game logs, season stats and news, league leaders, rosters, injury reports, and game odds and prediction-market prices as reference data for the NFL, college football, NBA, NHL, college basketball, MLB and WNBA."
+      }
+    }
+  }
+}

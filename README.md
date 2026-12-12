@@ -37,6 +37,16 @@ Skill and MCP server together:
 /plugin install aura@aura-tl
 ```
 
+## ChatGPT plugin
+
+[`chatgpt/`](chatgpt) is the ChatGPT plugin package. It connects to
+`https://aura.tl/mcp/chatgpt`, which serves the read-only data tools with no
+sign-in. To build the upload:
+
+```bash
+cd chatgpt && zip -r ../aura-chatgpt-plugin.zip . -x '*.DS_Store'
+```
+
 ## REST
 
 API reference: https://aura.tl/api-reference · Contract: https://aura.tl/api/openapi.json

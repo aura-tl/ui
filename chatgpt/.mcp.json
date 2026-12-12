@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "aura": {
+      "url": "https://aura.tl/mcp/chatgpt",
+      "extensions": {
+        "com.openai": {
+          "auth": { "type": "none" }
+        }
+      }
+    }
+  }
+}
